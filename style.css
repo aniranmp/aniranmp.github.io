@@ -4481,3 +4481,223 @@ footer {
     }
 
 }
+
+/* ===== CRYPTO DONATION SECTION ===== */
+
+.donation-section {
+  position: relative;
+  padding: 100px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(59, 130, 246, 0.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(139, 92, 246, 0.12),
+      transparent 35%
+    ),
+    #101827;
+  color: #fff;
+}
+
+.donation-container {
+  max-width: 1050px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.donation-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.donation-label {
+  display: inline-block;
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.donation-heading h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 0 0 18px;
+  font-weight: 800;
+}
+
+.donation-heading p {
+  color: #aab8ca;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.crypto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.crypto-card {
+  position: relative;
+  text-align: center;
+  padding: 35px 20px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(30, 45, 67, 0.72);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.crypto-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(147,197,253,0.45);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+.crypto-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 19px;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.bitcoin .crypto-icon {
+  color: #f7931a;
+  background: rgba(247,147,26,0.12);
+}
+
+.ethereum .crypto-icon {
+  color: #aab8d6;
+  background: rgba(170,184,214,0.12);
+}
+
+.solana .crypto-icon {
+  color: #91e7cb;
+  background: rgba(145,231,203,0.12);
+}
+
+.crypto-card h3 {
+  font-size: 22px;
+  margin: 0 0 5px;
+}
+
+.crypto-symbol {
+  color: #93a4bb;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.wallet-status {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fbbf24;
+  background: rgba(251,191,36,0.10);
+  border: 1px solid rgba(251,191,36,0.2);
+}
+
+.crypto-card p {
+  color: #aab8ca;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+
+.crypto-card button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #263449;
+  color: #91a2b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.donation-security {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 700px;
+  margin: 45px auto 35px;
+  padding: 22px 25px;
+  border: 1px solid rgba(147,197,253,0.13);
+  border-radius: 16px;
+  background: rgba(59,130,246,0.07);
+}
+
+.donation-security i {
+  color: #93c5fd;
+  font-size: 28px;
+}
+
+.donation-security strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.donation-security p {
+  color: #aab8ca;
+  line-height: 1.6;
+  font-size: 13px;
+  margin: 0;
+}
+
+.donation-thanks {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.donation-thanks h3 {
+  font-size: 23px;
+}
+
+.donation-thanks p {
+  color: #91a2b8;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .donation-section {
+    padding: 70px 18px;
+  }
+
+  .crypto-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: auto;
+    gap: 18px;
+  }
+
+  .donation-security {
+    align-items: flex-start;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crypto-card {
+    transition: none;
+  }
+
+  .crypto-card:hover {
+    transform: none;
+  }
+}
