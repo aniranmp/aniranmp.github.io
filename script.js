@@ -494,22 +494,20 @@ function copyTextFallback(value) {
     textArea.value = value;
     textArea.setAttribute("readonly", "");
     textArea.setAttribute("aria-hidden", "true");
-    textArea.style.position = "fixed";
-    textArea.style.top = "0";
-    textArea.style.left = "0";
-    textArea.style.width = "2em";
-    textArea.style.height = "2em";
-    textArea.style.padding = "0";
-    textArea.style.border = "0";
-    textArea.style.outline = "0";
-    textArea.style.boxShadow = "none";
-    textArea.style.background = "transparent";
-    textArea.style.opacity = "0";
+    Object.assign(textArea.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        width: "2em",
+        height: "2em",
+        padding: "0",
+        border: "0",
+        opacity: "0"
+    });
 
     document.body.appendChild(textArea);
 
     let copied = false;
-
     try {
         textArea.focus();
         textArea.select();
@@ -525,70 +523,77 @@ function copyTextFallback(value) {
 }
 
 async function copyWalletAddress(address) {
-    // Use the modern Clipboard API when the browser permits it.
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         try {
             await navigator.clipboard.writeText(address);
             return true;
         } catch (error) {
-            // Some browsers expose the API but reject the write.
-            // Fall through to the legacy method instead of stopping here.
+            // Continue to the legacy fallback when browser permissions reject clipboard access.
         }
     }
 
     return copyTextFallback(address);
 }
 
-document
-    .querySelectorAll(".copy-wallet-button[data-copy-address]")
-    .forEach(button => {
-        button.addEventListener("click", async () => {
-            const address = button.dataset.copyAddress;
-            const card = button.closest(".crypto-card");
-            const feedback = card?.querySelector(".copy-feedback");
-            const addressCode = card?.querySelector(".crypto-address code");
+// Delegate the click handler so the controls continue to work if the cards are re-rendered.
+document.querySelectorAll(".copy-wallet-button").forEach(button => {
+    button.disabled = false;
+    button.removeAttribute("disabled");
+});
 
-            if (!address) {
-                return;
-            }
+document.addEventListener("click", async event => {
+    const button = event.target.closest(".copy-wallet-button[data-copy-address]");
+    if (!button) {
+        return;
+    }
 
-            const copied = await copyWalletAddress(address);
+    event.preventDefault();
 
-            if (!button.dataset.defaultLabel) {
-                button.dataset.defaultLabel = button.textContent.trim();
-            }
+    const address = button.dataset.copyAddress;
+    const card = button.closest(".crypto-card");
+    const feedback = card?.querySelector(".copy-feedback");
+    const addressCode = card?.querySelector(".crypto-address code");
 
-            if (copied) {
-                button.textContent = "Copied!";
-                button.classList.add("copied");
+    if (!address) {
+        return;
+    }
 
-                if (feedback) {
-                    feedback.textContent = "Wallet address copied to clipboard.";
-                }
+    const copied = await copyWalletAddress(address);
 
-                window.setTimeout(() => {
-                    button.textContent = button.dataset.defaultLabel;
-                    button.classList.remove("copied");
+    if (!button.dataset.defaultLabel) {
+        button.dataset.defaultLabel = button.textContent.trim();
+    }
 
-                    if (feedback) {
-                        feedback.textContent = "";
-                    }
-                }, 1800);
-                return;
-            }
+    if (copied) {
+        button.textContent = "✓ Copied!";
+        button.classList.add("copied");
 
-            // Give the user a ready-to-copy selection if clipboard access is blocked.
-            if (addressCode) {
-                const selection = window.getSelection();
-                const range = document.createRange();
-                range.selectNodeContents(addressCode);
-                selection.removeAllRanges();
-                selection.addRange(range);
-            }
+        if (feedback) {
+            feedback.textContent = "Wallet address copied to clipboard.";
+        }
+
+        window.setTimeout(() => {
+            button.innerHTML = '<span class="copy-button-icon" aria-hidden="true">⧉</span><span>' +
+                button.dataset.defaultLabel.replace(/^⧉\s*/, "") + '</span>';
+            button.classList.remove("copied");
 
             if (feedback) {
-                feedback.textContent =
-                    "Your browser blocked clipboard access. The address is selected—press Ctrl+C (or Copy on mobile).";
+                feedback.textContent = "";
             }
-        });
-    });
+        }, 1800);
+        return;
+    }
+
+    if (addressCode) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(addressCode);
+        selection.removeAllRanges();
+        selection.addRange(range);
+    }
+
+    if (feedback) {
+        feedback.textContent =
+            "Clipboard access was blocked. The address is selected—press Ctrl+C (or Copy on mobile).";
+    }
+});
