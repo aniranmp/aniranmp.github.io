@@ -483,3 +483,78 @@ document
         );
 
     });
+
+
+/* =========================================================
+   CRYPTO WALLET COPY BUTTONS
+========================================================= */
+
+function copyTextFallback(value) {
+    const textArea = document.createElement("textarea");
+    textArea.value = value;
+    textArea.setAttribute("readonly", "");
+    textArea.style.position = "fixed";
+    textArea.style.left = "-9999px";
+    textArea.style.top = "0";
+
+    document.body.appendChild(textArea);
+    textArea.select();
+
+    let copied = false;
+
+    try {
+        copied = document.execCommand("copy");
+    } finally {
+        textArea.remove();
+    }
+
+    return copied;
+}
+
+document
+    .querySelectorAll(".copy-wallet-button[data-copy-address]")
+    .forEach(button => {
+        button.addEventListener("click", async () => {
+            const address = button.dataset.copyAddress;
+            const feedback = button
+                .closest(".crypto-card")
+                ?.querySelector(".copy-feedback");
+
+            if (!address) {
+                return;
+            }
+
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(address);
+                } else if (!copyTextFallback(address)) {
+                    throw new Error("Clipboard copy was not available.");
+                }
+
+                if (!button.dataset.defaultLabel) {
+                    button.dataset.defaultLabel = button.textContent.trim();
+                }
+
+                button.textContent = "Copied!";
+                button.classList.add("copied");
+
+                if (feedback) {
+                    feedback.textContent = "Wallet address copied to clipboard.";
+                }
+
+                window.setTimeout(() => {
+                    button.textContent = button.dataset.defaultLabel;
+                    button.classList.remove("copied");
+
+                    if (feedback) {
+                        feedback.textContent = "";
+                    }
+                }, 1800);
+            } catch (error) {
+                if (feedback) {
+                    feedback.textContent =
+                        "Copy unavailable. Select the wallet address above and copy it manually.";
+                }
+            }
+        });
+    });
