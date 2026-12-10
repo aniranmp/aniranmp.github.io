@@ -1697,61 +1697,107 @@ Attendance status board
 
       <article class="crypto-card bitcoin">
         <div class="crypto-icon bitcoin-icon">
-             <img
-    src="https://cdn.simpleicons.org/bitcoin/F7931A"
-    alt="Bitcoin logo"
-    width="42"
-    height="42"
-  ></div>
+          <img
+            src="https://cdn.simpleicons.org/bitcoin/F7931A"
+            alt="Bitcoin logo"
+            width="42"
+            height="42"
+          >
+        </div>
         <h3>Bitcoin</h3>
         <span class="crypto-symbol">BTC</span>
-        <!-- <div class="wallet-status">Coming Soon</div> -->
-        <p>Bitcoin Mainnet</p>
-        <button disabled>Wallet Coming Soon</button>
+        <p>Bitcoin Mainnet · Native SegWit</p>
+        <div class="crypto-address">
+          <span class="crypto-address-label">Wallet address</span>
+          <code>bc1qgjvhj86hvys9hfq7w8xv4qe5299zfnhpyc09z8</code>
+        </div>
+        <button
+          class="copy-wallet-button"
+          type="button"
+          data-copy-address="bc1qgjvhj86hvys9hfq7w8xv4qe5299zfnhpyc09z8"
+          aria-label="Copy Bitcoin wallet address"
+        >Copy BTC Address</button>
+        <a
+          class="crypto-explorer-link"
+          href="https://mempool.space/address/bc1qgjvhj86hvys9hfq7w8xv4qe5299zfnhpyc09z8"
+          target="_blank"
+          rel="noopener noreferrer"
+        >View on Bitcoin Explorer ↗</a>
+        <span class="copy-feedback" role="status" aria-live="polite"></span>
       </article>
 
       <article class="crypto-card ethereum">
         <div class="crypto-icon ethereum-icon">
-            <img
-    src="https://cdn.simpleicons.org/ethereum/627EEA"
-    alt="Ethereum logo"
-    width="42"
-    height="42"
-  >
+          <img
+            src="https://cdn.simpleicons.org/ethereum/627EEA"
+            alt="Ethereum logo"
+            width="42"
+            height="42"
+          >
         </div>
         <h3>Ethereum</h3>
         <span class="crypto-symbol">ETH</span>
-        <!-- <div class="wallet-status">Coming Soon</div> -->
         <p>Ethereum Mainnet</p>
-        <button disabled>Wallet Coming Soon</button>
+        <div class="crypto-address">
+          <span class="crypto-address-label">Wallet address</span>
+          <code>0xcbF2b376CB61340e3dA3591394c6ce4e97025eF9</code>
+        </div>
+        <button
+          class="copy-wallet-button"
+          type="button"
+          data-copy-address="0xcbF2b376CB61340e3dA3591394c6ce4e97025eF9"
+          aria-label="Copy Ethereum wallet address"
+        >Copy ETH Address</button>
+        <a
+          class="crypto-explorer-link"
+          href="https://etherscan.io/address/0xcbF2b376CB61340e3dA3591394c6ce4e97025eF9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >View on Ethereum Explorer ↗</a>
+        <span class="copy-feedback" role="status" aria-live="polite"></span>
       </article>
 
       <article class="crypto-card solana">
         <div class="crypto-icon solana-icon">
-            <img
-    src="https://cdn.simpleicons.org/solana/9945FF"
-    alt="Solana logo"
-    width="42"
-    height="42"
-  >
+          <img
+            src="https://cdn.simpleicons.org/solana/9945FF"
+            alt="Solana logo"
+            width="42"
+            height="42"
+          >
         </div>
         <h3>Solana</h3>
         <span class="crypto-symbol">SOL</span>
-        <!-- <div class="wallet-status">Coming Soon</div> -->
         <p>Solana Mainnet</p>
-        <button disabled>Wallet Coming Soon</button>
+        <div class="crypto-address">
+          <span class="crypto-address-label">Wallet address</span>
+          <code>7kqEH1XEQQWjVLvvJPjnAB4yincYLz9oMtTVYcsjFmbc</code>
+        </div>
+        <button
+          class="copy-wallet-button"
+          type="button"
+          data-copy-address="7kqEH1XEQQWjVLvvJPjnAB4yincYLz9oMtTVYcsjFmbc"
+          aria-label="Copy Solana wallet address"
+        >Copy SOL Address</button>
+        <a
+          class="crypto-explorer-link"
+          href="https://solscan.io/account/7kqEH1XEQQWjVLvvJPjnAB4yincYLz9oMtTVYcsjFmbc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >View on Solana Explorer ↗</a>
+        <span class="copy-feedback" role="status" aria-live="polite"></span>
       </article>
 
     </div>
-
     <div class="donation-security">
       <i class="fa-solid fa-shield-halved"></i>
       <div>
-        <strong>Secure Wallet Donations</strong>
+        <strong>Before You Send</strong>
         <p>
-          Donations will be received directly through
-          my Trust Wallet. Public addresses will be
-          published soon.
+          Use the matching asset and network: BTC on Bitcoin Mainnet,
+          ETH on Ethereum Mainnet, and SOL on Solana Mainnet.
+          Crypto transfers are generally irreversible, so verify the
+          address and network in your wallet before confirming.
         </p>
       </div>
     </div>
